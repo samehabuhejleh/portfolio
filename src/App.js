@@ -1,24 +1,53 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState, Suspense, lazy } from 'react';
+import { AnimatePresence } from 'framer-motion';
+import { ThemeProvider } from './context/ThemeContext';
+import LoadingScreen from './components/layout/LoadingScreen';
+import Header from './components/layout/Header';
+import ScrollProgress from './components/layout/ScrollProgress';
+import ScrollToTop from './components/layout/ScrollToTop';
+import Footer from './components/layout/Footer';
+import Hero from './components/sections/Hero';
+
+const About = lazy(() => import('./components/sections/About'));
+const Education = lazy(() => import('./components/sections/Education'));
+const Experience = lazy(() => import('./components/sections/Experience'));
+const Projects = lazy(() => import('./components/sections/Projects'));
+const Skills = lazy(() => import('./components/sections/Skills'));
+const Contact = lazy(() => import('./components/sections/Contact'));
+
+function SectionFallback() {
+  return <div className="section-padding" aria-hidden="true" />;
+}
 
 function App() {
+  const [loading, setLoading] = useState(true);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider>
+      <AnimatePresence mode="wait">
+        {loading && <LoadingScreen onComplete={() => setLoading(false)} />}
+      </AnimatePresence>
+
+      {!loading && (
+        <>
+          <ScrollProgress />
+          <Header />
+          <main>
+            <Hero />
+            <Suspense fallback={<SectionFallback />}>
+              <About />
+              <Education />
+              <Experience />
+              <Projects />
+              <Skills />
+              <Contact />
+            </Suspense>
+          </main>
+          <Footer />
+          <ScrollToTop />
+        </>
+      )}
+    </ThemeProvider>
   );
 }
 
