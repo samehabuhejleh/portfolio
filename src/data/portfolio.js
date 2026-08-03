@@ -21,6 +21,7 @@ export const personalInfo = {
   linkedin: 'https://www.linkedin.com/in/samehabuhejleh-9b95611b7',
   github: 'https://github.com/samehabuhejleh',
   cv: '/cv.pdf',
+  photo: '/Sameh_abuhejleh.jpeg',
 };
 
 export const aboutContent = {

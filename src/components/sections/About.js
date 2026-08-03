@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { aboutContent } from '../../data/portfolio';
+import { aboutContent, personalInfo } from '../../data/portfolio';
 import AnimatedSection from '../ui/AnimatedSection';
 import SectionTitle from '../ui/SectionTitle';
 
@@ -24,9 +24,11 @@ export default function About() {
             <div className="glass-card p-8 lg:p-10 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl" />
               <div className="relative">
-                <div className="w-32 h-32 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
-                  <span className="font-poppins text-4xl font-bold text-white">SA</span>
-                </div>
+                <img
+                  src={personalInfo.photo}
+                  alt={personalInfo.name}
+                  className="w-32 h-32 mx-auto mb-6 rounded-2xl object-cover object-top ring-4 ring-primary/20 dark:ring-secondary/20"
+                />
                 <div className="grid grid-cols-3 gap-4 text-center">
                   {[
                     { value: '3+', label: 'Years Exp.' },
