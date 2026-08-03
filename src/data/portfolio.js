@@ -72,6 +72,7 @@ export const projects = [
     stack: ['Laravel', 'PHP', 'MySQL', 'OOP', 'Git'],
     website: null,
     github: null,
+    video: '/Oneminute_Video.mp4',
     gradient: 'from-primary to-emerald-600',
   },
   {

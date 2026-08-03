@@ -1,11 +1,14 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
+import { FaExternalLinkAlt, FaGithub, FaPlay } from 'react-icons/fa';
 import { projects } from '../../data/portfolio';
 import AnimatedSection from '../ui/AnimatedSection';
 import SectionTitle from '../ui/SectionTitle';
 import Button from '../ui/Button';
+import VideoModal from '../ui/VideoModal';
 
 export default function Projects() {
+  const [activeVideo, setActiveVideo] = useState(null);
   return (
     <AnimatedSection
       id="projects"
@@ -86,12 +89,30 @@ export default function Projects() {
                       GitHub
                     </Button>
                   )}
+                  {project.video && (
+                    <Button
+                      variant="secondary"
+                      onClick={() => setActiveVideo(project)}
+                      className="text-sm px-4 py-2"
+                      ariaLabel={`Watch ${project.title} demo video`}
+                    >
+                      <FaPlay className="w-3.5 h-3.5" />
+                      View Video
+                    </Button>
+                  )}
                 </div>
               </div>
             </motion.article>
           ))}
         </div>
       </div>
+
+      <VideoModal
+        isOpen={Boolean(activeVideo)}
+        onClose={() => setActiveVideo(null)}
+        videoSrc={activeVideo?.video}
+        title={activeVideo?.title}
+      />
     </AnimatedSection>
   );
 }
