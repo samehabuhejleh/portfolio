@@ -129,7 +129,7 @@ export default function Hero() {
       <div
         className="absolute inset-0 opacity-30 dark:opacity-20 pointer-events-none"
         style={{
-          background: 'linear-gradient(135deg, #0e4d43 0%, #e4f0ed 50%, #c7a379 100%)',
+          background: 'linear-gradient(135deg, #0e4d43 0%, #e4f0ed 50%, #B8794B 100%)',
           backgroundSize: '400% 400%',
           animation: 'gradientShift 8s ease infinite',
         }}

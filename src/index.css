@@ -8,7 +8,7 @@
   }
 
   body {
-    @apply font-inter antialiased transition-colors duration-500;
+    @apply font-inter antialiased transition-colors duration-500 overflow-x-hidden;
   }
 
   ::selection {

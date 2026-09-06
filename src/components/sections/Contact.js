@@ -43,14 +43,14 @@ export default function Contact() {
           Feel free to reach out if you have a project, collaboration opportunity, or just want to say hello.
         </p>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 min-w-0">
           {/* Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="space-y-6"
+            className="space-y-6 min-w-0"
           >
             {contactItems.map((item, index) => (
               <motion.div
@@ -59,23 +59,23 @@ export default function Contact() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="flex items-center gap-4 glass-card p-5 group hover:shadow-card-hover transition-shadow duration-300"
+                className="flex items-center gap-3 sm:gap-4 w-full min-w-0 glass-card p-4 sm:p-5 max-[360px]:p-3 max-[360px]:gap-2.5 group hover:shadow-card-hover transition-shadow duration-300"
               >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 dark:bg-secondary/10 flex items-center justify-center
+                <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-xl bg-primary/10 dark:bg-secondary/10 flex items-center justify-center
                                 group-hover:bg-primary transition-colors duration-300">
-                  <item.icon className="w-5 h-5 text-primary dark:text-secondary group-hover:text-white transition-colors duration-300" />
+                  <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary dark:text-secondary group-hover:text-white transition-colors duration-300" />
                 </div>
-                <div>
-                  <p className="font-inter text-sm text-gray-500 dark:text-gray-400">{item.label}</p>
+                <div className="min-w-0 flex-1">
+                  <p className="font-inter text-xs sm:text-sm text-gray-500 dark:text-gray-400">{item.label}</p>
                   {item.href ? (
                     <a
                       href={item.href}
-                      className="font-inter font-medium text-primary dark:text-white hover:text-secondary transition-colors"
+                      className="font-inter font-medium text-sm sm:text-base text-primary dark:text-white hover:text-secondary transition-colors break-all"
                     >
                       {item.value}
                     </a>
                   ) : (
-                    <p className="font-inter font-medium text-primary dark:text-white">{item.value}</p>
+                    <p className="font-inter font-medium text-sm sm:text-base text-primary dark:text-white break-words">{item.value}</p>
                   )}
                 </div>
               </motion.div>
@@ -89,7 +89,7 @@ export default function Contact() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
             onSubmit={handleSubmit}
-            className="glass-card p-8 lg:p-10 space-y-6"
+            className="glass-card p-5 sm:p-8 lg:p-10 max-[360px]:p-4 space-y-6 min-w-0"
             aria-label="Contact form"
           >
             <div>
