@@ -6,7 +6,7 @@ export default function AnimatedSection({ children, className = '', id, delay = 
       id={id}
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
+      viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.6, delay, ease: 'easeOut' }}
       className={className}
     >

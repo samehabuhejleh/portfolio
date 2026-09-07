@@ -9,13 +9,16 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-primary dark:bg-dark-card text-white py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <footer
+      className="bg-primary dark:bg-dark-card text-white py-10 sm:py-12"
+      style={{ paddingBottom: 'max(2.5rem, env(safe-area-inset-bottom))' }}
+    >
+      <div className="max-w-7xl mx-auto px-3 xs:px-4 sm:px-6 lg:px-8 text-center min-w-0">
         <motion.h3
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="font-poppins text-2xl font-bold mb-2"
+          className="font-poppins text-xl sm:text-2xl font-bold mb-2 break-words"
         >
           {personalInfo.name}
         </motion.h3>
@@ -24,7 +27,7 @@ export default function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="font-inter text-white/70 mb-8"
+          className="font-inter text-sm sm:text-base text-white/70 mb-6 sm:mb-8 px-2"
         >
           Full-Stack Web Developer — PHP/Laravel & WordPress
         </motion.p>

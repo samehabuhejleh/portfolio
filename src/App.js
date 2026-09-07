@@ -1,4 +1,4 @@
-import { useState, Suspense, lazy } from 'react';
+import { useState, Suspense, lazy, memo } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 import LoadingScreen from './components/layout/LoadingScreen';
@@ -15,9 +15,9 @@ const Projects = lazy(() => import('./components/sections/Projects'));
 const Skills = lazy(() => import('./components/sections/Skills'));
 const Contact = lazy(() => import('./components/sections/Contact'));
 
-function SectionFallback() {
+const SectionFallback = memo(function SectionFallback() {
   return <div className="section-padding" aria-hidden="true" />;
-}
+});
 
 function App() {
   const [loading, setLoading] = useState(true);

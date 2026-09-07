@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 
 const shapes = [
@@ -8,7 +9,7 @@ const shapes = [
   { size: 'w-24 h-24', color: 'bg-primary/12', top: '15%', left: '45%', delay: 1.5 },
 ];
 
-export default function FloatingShapes() {
+function FloatingShapes() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
       {shapes.map((shape, i) => (
@@ -32,3 +33,5 @@ export default function FloatingShapes() {
     </div>
   );
 }
+
+export default memo(FloatingShapes);

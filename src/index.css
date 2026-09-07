@@ -5,10 +5,20 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
   }
 
-  body {
-    @apply font-inter antialiased transition-colors duration-500 overflow-x-hidden;
+  body,
+  #root {
+    @apply font-inter antialiased transition-colors duration-500 overflow-x-hidden max-w-[100vw];
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
   }
 
   ::selection {
@@ -38,7 +48,9 @@
   }
 
   .section-padding {
-    @apply px-4 sm:px-6 lg:px-8 py-20 lg:py-28;
+    @apply px-3 xs:px-4 sm:px-6 lg:px-8 py-14 xs:py-16 sm:py-20 lg:py-28;
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
   }
 
   .gradient-text {
@@ -46,15 +58,15 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full
-           bg-primary text-white font-medium font-poppins
+    @apply inline-flex items-center justify-center gap-2 px-5 xs:px-6 py-2.5 xs:py-3 rounded-full
+           bg-primary text-white font-medium font-poppins text-sm sm:text-base
            hover:bg-primary/90 hover:shadow-lg hover:-translate-y-0.5
            transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary/50;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full
-           border-2 border-primary text-primary font-medium font-poppins
+    @apply inline-flex items-center justify-center gap-2 px-5 xs:px-6 py-2.5 xs:py-3 rounded-full
+           border-2 border-primary text-primary font-medium font-poppins text-sm sm:text-base
            hover:bg-primary hover:text-white hover:-translate-y-0.5
            transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary/50;
   }

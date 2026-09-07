@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 
 const variants = {
@@ -6,7 +7,7 @@ const variants = {
   ghost: 'inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-primary dark:text-secondary hover:bg-primary/10 transition-all duration-300',
 };
 
-export default function Button({
+function Button({
   children,
   variant = 'primary',
   href,
@@ -47,3 +48,5 @@ export default function Button({
     </motion.button>
   );
 }
+
+export default memo(Button);

@@ -1,8 +1,9 @@
+import { memo } from 'react';
 import { motion } from 'framer-motion';
 import { HiSun, HiMoon } from 'react-icons/hi';
 import { useTheme } from '../../context/ThemeContext';
 
-export default function ThemeToggle() {
+function ThemeToggle() {
   const { isDark, toggleTheme } = useTheme();
 
   return (
@@ -10,7 +11,7 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
-      className="relative w-10 h-10 rounded-full flex items-center justify-center
+      className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center
                  bg-primary/10 dark:bg-white/10 text-primary dark:text-secondary
                  hover:bg-primary/20 dark:hover:bg-white/20 transition-colors duration-300"
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -34,3 +35,5 @@ export default function ThemeToggle() {
     </motion.button>
   );
 }
+
+export default memo(ThemeToggle);

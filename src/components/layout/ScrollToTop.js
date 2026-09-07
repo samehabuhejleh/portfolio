@@ -23,9 +23,13 @@ export default function ScrollToTop() {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full
+          className="fixed bottom-4 right-4 sm:bottom-8 sm:right-8 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full
                      bg-primary text-white shadow-lg hover:shadow-xl
                      flex items-center justify-center transition-shadow duration-300"
+          style={{
+            bottom: 'max(1rem, env(safe-area-inset-bottom))',
+            right: 'max(1rem, env(safe-area-inset-right))',
+          }}
           aria-label="Scroll to top"
         >
           <HiArrowUp className="w-5 h-5" />

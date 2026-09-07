@@ -1,8 +1,8 @@
-import { useEffect } from 'react';
+import { memo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaTimes } from 'react-icons/fa';
 
-export default function VideoModal({ isOpen, onClose, videoSrc, title }) {
+function VideoModal({ isOpen, onClose, videoSrc, title }) {
   useEffect(() => {
     if (!isOpen) return;
 
@@ -27,7 +27,7 @@ export default function VideoModal({ isOpen, onClose, videoSrc, title }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 xs:p-4 bg-black/70 backdrop-blur-sm"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -61,7 +61,7 @@ export default function VideoModal({ isOpen, onClose, videoSrc, title }) {
                 src={videoSrc}
                 controls
                 autoPlay
-                className="w-full max-h-[70vh] object-contain"
+                className="w-full max-h-[60vh] sm:max-h-[70vh] object-contain"
               >
                 Your browser does not support the video tag.
               </video>
@@ -72,3 +72,5 @@ export default function VideoModal({ isOpen, onClose, videoSrc, title }) {
     </AnimatePresence>
   );
 }
+
+export default memo(VideoModal);
