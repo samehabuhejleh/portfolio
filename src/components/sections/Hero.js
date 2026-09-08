@@ -4,7 +4,6 @@ import { HiDownload, HiMail } from 'react-icons/hi';
 import { personalInfo } from '../../data/portfolio';
 import Button from '../ui/Button';
 import FloatingShapes from '../ui/FloatingShapes';
-import Typewriter from '../ui/Typewriter';
 
 const HeroIllustration = memo(function HeroIllustration() {
   return (
@@ -150,7 +149,7 @@ function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="font-poppins text-[1.75rem] xs:text-4xl sm:text-5xl lg:text-6xl font-bold text-primary dark:text-white mb-3 sm:mb-4 break-words"
           >
-            <Typewriter text={personalInfo.name} speed={60} />
+            {personalInfo.name}
           </motion.h1>
 
           <motion.h2

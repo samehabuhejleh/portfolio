@@ -11,7 +11,7 @@ const shapes = [
 
 function FloatingShapes() {
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div className="absolute inset-0 overflow-hidden pointer-events-none hidden sm:block" aria-hidden="true">
       {shapes.map((shape, i) => (
         <motion.div
           key={i}

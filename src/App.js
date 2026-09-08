@@ -1,5 +1,3 @@
-import { useState, Suspense, lazy, memo } from 'react';
-import { AnimatePresence } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 import LoadingScreen from './components/layout/LoadingScreen';
 import Header from './components/layout/Header';
@@ -7,17 +5,14 @@ import ScrollProgress from './components/layout/ScrollProgress';
 import ScrollToTop from './components/layout/ScrollToTop';
 import Footer from './components/layout/Footer';
 import Hero from './components/sections/Hero';
-
-const About = lazy(() => import('./components/sections/About'));
-const Education = lazy(() => import('./components/sections/Education'));
-const Experience = lazy(() => import('./components/sections/Experience'));
-const Projects = lazy(() => import('./components/sections/Projects'));
-const Skills = lazy(() => import('./components/sections/Skills'));
-const Contact = lazy(() => import('./components/sections/Contact'));
-
-const SectionFallback = memo(function SectionFallback() {
-  return <div className="section-padding" aria-hidden="true" />;
-});
+import About from './components/sections/About';
+import Education from './components/sections/Education';
+import Experience from './components/sections/Experience';
+import Projects from './components/sections/Projects';
+import Skills from './components/sections/Skills';
+import Contact from './components/sections/Contact';
+import { AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -34,14 +29,12 @@ function App() {
           <Header />
           <main>
             <Hero />
-            <Suspense fallback={<SectionFallback />}>
-              <About />
-              <Education />
-              <Experience />
-              <Projects />
-              <Skills />
-              <Contact />
-            </Suspense>
+            <About />
+            <Education />
+            <Experience />
+            <Projects />
+            <Skills />
+            <Contact />
           </main>
           <Footer />
           <ScrollToTop />
