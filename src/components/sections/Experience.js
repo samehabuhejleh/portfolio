@@ -30,7 +30,7 @@ function Experience() {
   return (
     <AnimatedSection
       id="experience"
-      className="section-padding bg-white dark:bg-dark-card/50 transition-colors duration-500"
+      className="section-padding bg-white dark:bg-dark-surface transition-colors duration-500"
     >
       <div className="max-w-7xl mx-auto min-w-0">
         <SectionTitle subtitle="Career" title="Professional Experience" />

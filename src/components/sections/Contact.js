@@ -118,7 +118,7 @@ function Contact() {
                 required
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full min-w-0 px-3 xs:px-4 py-3 rounded-xl bg-white/50 dark:bg-dark-card/50 border border-primary/10 dark:border-white/10
+                className="w-full min-w-0 px-3 xs:px-4 py-3 rounded-xl bg-white/50 dark:bg-dark-surface border border-primary/10 dark:border-white/10
                            font-inter text-gray-800 dark:text-white placeholder-gray-400
                            focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary
                            transition-all duration-300"
@@ -137,7 +137,7 @@ function Contact() {
                 required
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full min-w-0 px-3 xs:px-4 py-3 rounded-xl bg-white/50 dark:bg-dark-card/50 border border-primary/10 dark:border-white/10
+                className="w-full min-w-0 px-3 xs:px-4 py-3 rounded-xl bg-white/50 dark:bg-dark-surface border border-primary/10 dark:border-white/10
                            font-inter text-gray-800 dark:text-white placeholder-gray-400
                            focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary
                            transition-all duration-300"
@@ -156,7 +156,7 @@ function Contact() {
                 rows={5}
                 value={formData.message}
                 onChange={handleChange}
-                className="w-full min-w-0 px-3 xs:px-4 py-3 rounded-xl bg-white/50 dark:bg-dark-card/50 border border-primary/10 dark:border-white/10
+                className="w-full min-w-0 px-3 xs:px-4 py-3 rounded-xl bg-white/50 dark:bg-dark-surface border border-primary/10 dark:border-white/10
                            font-inter text-gray-800 dark:text-white placeholder-gray-400 resize-none
                            focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary
                            transition-all duration-300"

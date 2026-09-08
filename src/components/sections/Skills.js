@@ -44,7 +44,7 @@ function Skills() {
   return (
     <AnimatedSection
       id="skills"
-      className="section-padding bg-white dark:bg-dark-card/50 transition-colors duration-500"
+      className="section-padding bg-white dark:bg-dark-surface transition-colors duration-500"
     >
       <div className="max-w-7xl mx-auto min-w-0">
         <SectionTitle subtitle="Expertise" title="Technical Skills" />

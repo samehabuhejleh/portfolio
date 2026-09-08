@@ -19,6 +19,7 @@ module.exports = {
         dark: {
           bg: '#081b18',
           card: '#102b26',
+          surface: 'rgb(74 95 79)',
           text: '#ffffff',
         },
       },
